@@ -1,6 +1,6 @@
 from selenium.common import NoSuchElementException
 from selenium.webdriver.remote.webelement import WebElement
-from selenium.webdriver.support.expected_conditions import visibility_of_element_located
+from selenium.webdriver.support.expected_conditions import visibility_of_element_located, element_to_be_clickable
 from selenium.webdriver.support.wait import WebDriverWait
 
 
@@ -22,6 +22,10 @@ class BasePage:
         self._wait_until_element_is_visible(locator, time)
         self._find(locator).click()
 
+    def _clear_input(self, locator, time = 10):
+        self._wait_until_element_is_visible(locator, time)
+        self._find(locator).clear()
+
     def _is_displayed(self, locator) -> bool:
         try:
             return self._find(locator).is_displayed()
@@ -35,6 +39,10 @@ class BasePage:
     def _wait_until_element_is_visible(self, locator, time = 10):
         wait = WebDriverWait(self._driver, time)
         wait.until(visibility_of_element_located(locator))
+
+    def _wait_until_element_is_clickable(self, locator, time=10):
+        wait = WebDriverWait(self._driver, time)
+        wait.until(element_to_be_clickable(locator))
 
 
     @property
